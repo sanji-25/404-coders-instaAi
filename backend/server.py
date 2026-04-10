@@ -101,27 +101,31 @@ async def analyze_profile(request: AnalyzeRequest):
             is_shopify = 'shopify' in profile.url
             is_natgeo = 'natgeo' in profile.url
             is_netflix = 'netflix' in profile.url
+            is_adidas = 'adidas' in profile.url
             
-            fullname = 'Nike' if is_nike else 'Shopify' if is_shopify else 'National Geographic' if is_natgeo else 'Netflix' if is_netflix else 'Business Profile'
-            followers = 306_000_000 if is_nike else 1_200_000 if is_shopify else 280_000_000 if is_natgeo else 34_000_000
+            fullname = 'Nike' if is_nike else 'Shopify' if is_shopify else 'National Geographic' if is_natgeo else 'Netflix' if is_netflix else 'Adidas' if is_adidas else 'Business Profile'
+            followers = 306_000_000 if is_nike else 1_200_000 if is_shopify else 280_000_000 if is_natgeo else 34_000_000 if is_netflix else 30_100_000
             
             bio = 'Bring Inspiration and innovation to every athlete in the world. #justdoit' if is_nike else \
                   'The commerce platform of choice for millions of businesses.' if is_shopify else \
                   'Experience the world through the eyes of National Geographic photographers.' if is_natgeo else \
-                  'See what’s next. Stream movies and TV shows online or directly to your smart TV.'
+                  'See what’s next. Stream movies and TV shows online or directly to your smart TV.' if is_netflix else \
+                  'Through sport, we have the power to change lives. #impossibleisnothing'
             
-            website = 'https://nike.com' if is_nike else 'https://shopify.com' if is_shopify else 'https://natgeo.com' if is_natgeo else 'https://netflix.com'
-            category = 'Sports & Recreation' if is_nike else 'Software Company' if is_shopify else 'Media/News Company' if is_natgeo else 'Entertainment'
+            website = 'https://nike.com' if is_nike else 'https://shopify.com' if is_shopify else 'https://natgeo.com' if is_natgeo else 'https://netflix.com' if is_netflix else 'https://adidas.com'
+            category = 'Sports & Recreation' if is_nike else 'Software Company' if is_shopify else 'Media/News Company' if is_natgeo else 'Entertainment' if is_netflix else 'Sports & Recreation'
             
             captions = 'Check out the new Air Max collection. #nike #airmax\n\nDream crazy. #nike' if is_nike else \
                        'Empowering entrepreneurs everywhere. #shopify #ecommerce' if is_shopify else \
                        'A look at the glaciers of Antarctica. #natgeo #nature' if is_natgeo else \
-                       'New episodes of Stranger Things coming soon. #netflix #strangerthings'
+                       'New episodes of Stranger Things coming soon. #netflix #strangerthings' if is_netflix else \
+                       'Run your own way. The new Ultraboost is here. #adidas #running'
             
             hashtags = '#nike #justdoit #fitness' if is_nike else \
                        '#shopify #ecommerce #business' if is_shopify else \
                        '#natgeo #photography #nature' if is_natgeo else \
-                       '#netflix #streaming #movies'
+                       '#netflix #streaming #movies' if is_netflix else \
+                       '#adidas #impossibleisnothing #fitness'
 
             instagram_data = {
                 'success': True,

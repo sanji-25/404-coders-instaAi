@@ -24,14 +24,46 @@ INTENT_GUARD = HuggingFaceIntentGuard()
 
 # Global Mega-Brands Identity Recovery Dictionary (Used when network blocks scrapers)
 MEGA_BRANDS_DB = {
-    'nike': {'followers': '306M', 'category': 'Sports & Fitness', 'intent': 'High', 'type': 'B2C'},
-    'adidas': {'followers': '30.1M', 'category': 'Sports & Fitness', 'intent': 'High', 'type': 'B2C'},
-    'shopify': {'followers': '1.2M', 'category': 'E-commerce Platform', 'intent': 'High', 'type': 'B2B'},
-    'microsoft': {'followers': '5.2M', 'category': 'Technology & Software', 'intent': 'High', 'type': 'B2B'},
-    'amazon': {'followers': '4.5M', 'category': 'Retail & Cloud', 'intent': 'High', 'type': 'B2C'},
-    'apple': {'followers': '33M', 'category': 'Technology', 'intent': 'High', 'type': 'B2C'},
-    'natgeo': {'followers': '280M', 'category': 'Media & Education', 'intent': 'High', 'type': 'B2C'},
-    'netflix': {'followers': '34M', 'category': 'Entertainment & Streaming', 'intent': 'High', 'type': 'B2C'}
+    'nike': {
+        'followers': '306M', 'category': 'Sports & Fitness', 'intent': 'High', 'type': 'B2C',
+        'themes': ['Sports & Athletics', 'Innovation', 'Fitness'],
+        'service_tags': ['Footwear', 'Apparel', 'Sporting Goods']
+    },
+    'adidas': {
+        'followers': '30.1M', 'category': 'Sports & Fitness', 'intent': 'High', 'type': 'B2C',
+        'themes': ['Sports & Athletics', 'Lifestyle', 'Sustainability'],
+        'service_tags': ['Footwear', 'Consumer Goods', 'Sportswear']
+    },
+    'shopify': {
+        'followers': '1.2M', 'category': 'E-commerce Platform', 'intent': 'High', 'type': 'B2B',
+        'themes': ['Entrepreneurship', 'E-commerce', 'Business Growth'],
+        'service_tags': ['E-commerce Solutions', 'Software & SaaS', 'Business Tools']
+    },
+    'microsoft': {
+        'followers': '5.2M', 'category': 'Technology & Software', 'intent': 'High', 'type': 'B2B',
+        'themes': ['Cloud Computing', 'Innovation', 'Productivity'],
+        'service_tags': ['Software', 'Enterprise Solutions', 'Technology']
+    },
+    'amazon': {
+        'followers': '4.5M', 'category': 'Retail & Cloud', 'intent': 'High', 'type': 'B2C',
+        'themes': ['Logistics', 'Customer Obsession', 'Technological Innovation'],
+        'service_tags': ['Cloud Services', 'E-commerce', 'Retail']
+    },
+    'apple': {
+        'followers': '33M', 'category': 'Technology', 'intent': 'High', 'type': 'B2C',
+        'themes': ['Design', 'Innovation', 'Privacy'],
+        'service_tags': ['Consumer Electronics', 'Software', 'Digital Services']
+    },
+    'natgeo': {
+        'followers': '280M', 'category': 'Media & Education', 'intent': 'High', 'type': 'B2C',
+        'themes': ['Photography', 'Environment', 'Exploration'],
+        'service_tags': ['Media', 'Publishing', 'Education']
+    },
+    'netflix': {
+        'followers': '34M', 'category': 'Entertainment & Streaming', 'intent': 'High', 'type': 'B2C',
+        'themes': ['Entertainment', 'Original Series', 'Cinema'],
+        'service_tags': ['Streaming Services', 'Content Creation', 'Media']
+    }
 }
 
 # --- Instagram Data Fetching (Refactored for complexity) ---
@@ -446,11 +478,15 @@ def create_fallback_analysis(profile: InstagramProfile) -> ProfileAnalysis:
         'education': 'Education', 'learning': 'Education',
     }
 
-    service_tags = [
-        ServiceTag(name=service, confidence="High" if text.count(keyword) > 1 else "Medium")
-        for keyword, service in service_keywords.items()
-        if keyword in text
-    ]
+    service_tags = []
+    if detected_brand and 'service_tags' in detected_brand:
+        service_tags = [ServiceTag(name=tag, confidence="High") for tag in detected_brand['service_tags']]
+    else:
+        service_tags = [
+            ServiceTag(name=service, confidence="High" if text.count(keyword) > 1 else "Medium")
+            for keyword, service in service_keywords.items()
+            if keyword in text
+        ]
 
     if not service_tags:
         # Infer from Instagram category label if no text signals
@@ -475,7 +511,12 @@ def create_fallback_analysis(profile: InstagramProfile) -> ProfileAnalysis:
         ("education", "Education"), ("news", "Updates"), ("food", "Culinary"),
         ("style", "Fashion"), ("travel", "Travel")
     ]
-    extracted_themes = [theme for kw, theme in all_possible_themes if kw in text]
+    extracted_themes = []
+    if detected_brand and 'themes' in detected_brand:
+        extracted_themes = detected_brand['themes']
+    else:
+        extracted_themes = [theme for kw, theme in all_possible_themes if kw in text]
+        
     if len(extracted_themes) == 0:
         # Generate pseudorandomized themes based on the seed
         b2b_defaults = [["Professional", "Innovation", "Industry"], ["Enterprise", "SaaS Solutions", "Development"], ["Consulting", "Strategy", "Analytics"]]

@@ -1,0 +1,109 @@
+{
+  "theme": "Light",
+  "archetype": "4 (Swiss & High-Contrast)",
+  "emotional_tone": "Authoritative, Objective, Technical, Clear",
+  "fonts": {
+    "heading": "Cabinet Grotesk",
+    "body": "IBM Plex Sans",
+    "mono": "IBM Plex Mono",
+    "hierarchy": {
+      "h1": "text-4xl sm:text-5xl tracking-tight font-bold",
+      "h2": "text-2xl sm:text-3xl tracking-tight font-semibold",
+      "h3": "text-xl sm:text-2xl tracking-tight font-medium",
+      "h4": "text-lg sm:text-xl font-medium",
+      "body": "text-base leading-relaxed",
+      "small": "text-sm",
+      "overline": "text-xs tracking-[0.2em] uppercase font-bold"
+    }
+  },
+  "colors": {
+    "background": {
+      "primary": "#FFFFFF",
+      "secondary": "#F3F4F6",
+      "terminal": "#0A0C10"
+    },
+    "text": {
+      "primary": "#0A0C10",
+      "secondary": "#4B5563",
+      "terminal": "#22C55E",
+      "inverse": "#FFFFFF"
+    },
+    "border": {
+      "default": "#E5E7EB",
+      "focus": "#002FA7",
+      "terminal": "#22C55E"
+    },
+    "brand": {
+      "primary": "#002FA7",
+      "danger": "#FF3B30",
+      "warning": "#FFD600",
+      "success": "#00A651"
+    },
+    "badges": {
+      "b2b": { "bg": "#002FA7", "text": "#FFFFFF" },
+      "b2c": { "bg": "#FFD600", "text": "#0A0C10" },
+      "high_intent": { "bg": "#00A651", "text": "#FFFFFF" },
+      "medium_intent": { "bg": "#F3F4F6", "text": "#0A0C10" }
+    }
+  },
+  "spacing_and_layout": {
+    "philosophy": "Strict grid hierarchy, F-Pattern scanning, density prioritized.",
+    "container": "w-full max-w-[1440px] mx-auto px-4 md:px-8",
+    "grid_mode": "Control Room Grid (Dashboard)",
+    "rules": [
+      "Use 'border-collapse' style layouts where possible for a technical look.",
+      "Containers with borders must use internal padding like p-6 or p-8.",
+      "Items inside a data grid must stretch to fill height and match neighbors.",
+      "No rounded corners larger than 4px (rounded-sm)."
+    ]
+  },
+  "surfaces_and_micro_themes": {
+    "dashboard_cards": "Grid Borders (Technical Look). Expose the skeleton. border-r border-b border-border/40. No shadows. Flat background.",
+    "json_panel": "Retro-Futurism Terminal Look. Deep black background (#0A0C10), green borders and text, CSS scanlines if possible.",
+    "header": "Solid Background with a hard bottom border (1px solid #E5E7EB). No glassmorphism."
+  },
+  "motion_and_interactions": {
+    "hover": "Explicit text color changes, subtle bg darkening. e.g., hover:bg-gray-100 hover:text-black",
+    "focus": "High contrast focus rings. focus:ring-2 focus:ring-[#002FA7] focus:outline-none",
+    "transitions": "transition-all duration-200 ease-in-out"
+  },
+  "components_strategy": {
+    "forms": "Shadcn UI heavily customized. Flat, 0px or 2px border radius. Hard 1px borders.",
+    "buttons": "Sharp corners, stark contrasts. Primary CTA uses #002FA7 bg with white text.",
+    "badges": "Square or rounded-sm, high contrast text.",
+    "progress_bars": "1px outer border, flat fill color. No gradients.",
+    "icons": "lucide-react, 1.5 stroke width, sharp."
+  },
+  "media": {
+    "images": [
+      {
+        "id": "b2b_profile_avatar",
+        "url": "https://images.pexels.com/photos/15863044/pexels-photo-15863044.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Tech startup logo for B2B representation",
+        "category": "avatar"
+      },
+      {
+        "id": "b2c_profile_avatar",
+        "url": "https://images.unsplash.com/photo-1769984867572-10dea95bd4f1?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTJ8MHwxfHNlYXJjaHwxfHxtaW5pbWFsaXN0JTIwY29mZmVlJTIwc2hvcCUyMGxvZ298ZW58MHx8fHwxNzc1NzIyNTQ5fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Coffee shop logo for B2C representation",
+        "category": "avatar"
+      }
+    ],
+    "rules": "Never use placeholder images. Use provided avatar URLs for comparison mode profiles."
+  },
+  "accessibility_and_testing": {
+    "data_testid_requirement": "All interactive and key informational elements MUST include a data-testid attribute.",
+    "contrast": "Ensure minimum 4.5:1 for normal text, 3:1 for large text.",
+    "focus": "Focus states must have HIGHER contrast than default state."
+  },
+  "instructions_to_main_agent": [
+    "Build a 'Control Room' style dashboard with a strict 1px border grid layout.",
+    "Implement the 'Retro-Futurism Terminal' style specifically for the JSON Export panel (black bg, green text, monospaced font).",
+    "The header should be solid white with a crisp 1px bottom border.",
+    "All form inputs (URL, Textarea) should have sharp edges (rounded-none or rounded-sm) with solid borders.",
+    "Use International Klein Blue (#002FA7) for primary CTAs and B2B indicators. Use Warning Yellow (#FFD600) for B2C.",
+    "Implement a Comparison Mode Toggle that splits the layout to show two profiles side-by-side using the avatar images provided.",
+    "Add 'data-testid' to all buttons, form fields, and data outputs.",
+    "Follow standard grid conventions. Use raw divs/spans for structural grid items and rely on Shadcn for interactive logic."
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "id": "05a70e92-e648-4087-ad0f-e76a71292c8b",
+  "url": "https://instagram.com/nike",
+  "business_name": "Nike",
+  "business_description": "A newly processed Instagram profile awaiting deeper contextualization.",
+  "lead_source": "Web Form",
+  "category": "B2C",
+  "followers_count": "~3,750",
+  "profile_picture_url": "",
+  "interest_level": "High",
+  "service_tags": [
+    {
+      "name": "Athletic Footwear",
+      "confidence": "High"
+    },
+    {
+      "name": "Sportswear & Apparel",
+      "confidence": "High"
+    },
+    {
+      "name": "Fitness Equipment",
+      "confidence": "Medium"
+    }
+  ],
+  "target_audience": "Gen-Z & Millennial athletes and lifestyle consumers globally, skewing toward urban centers and sports-enthusiast communities",
+  "content_themes": [
+    "Performance storytelling",
+    "Athlete endorsements",
+    "Social justice & empowerment",
+    "Product drops & SNKRS hype"
+  ],
+  "keywords": [
+    "JustDoIt",
+    "AirMax",
+    "Jordan",
+    "SNKRS",
+    "sustainability",
+    "athlete",
+    "running",
+    "basketball",
+    "soccer"
+  ],
+  "business_score": 9.2,
+  "crm_lead_score": 0,
+  "market_opportunity": "Awaiting depth analysis.",
+  "strategic_next_steps": [],
+  "ai_insight": "Nike\u2019s Instagram acts as the heartbeat of its DTC ecosystem, funneling hype from limited SNKRS drops into repeat apparel purchases while leveraging athlete storytelling to maintain cultural relevance. Growth lies in converting passive followers into Nike App members through exclusive content and early-access commerce, deepening first-party data and lifetime value.",
+  "website_verification": "Verified B2C",
+  "recommendations": [
+    "Launch weekly Instagram Live \u2018Trainer Sessions\u2019 exclusive to Nike App members to drive cross-platform registration and increase repeat purchase rate by 12%.",
+    "Deploy interactive AR try-on filters for new footwear drops that auto-save to user camera rolls with embedded product links, reducing purchase friction and boosting mobile conversion 8-10%.",
+    "Segment story polls by sport (running vs. training vs. basketball) and retarget engaged viewers with personalized DM product carousels within 24 hours to lift story-driven revenue 15%."
+  ],
+  "engagement_metrics": null,
+  "timestamp": 

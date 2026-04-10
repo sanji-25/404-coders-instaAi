@@ -1,0 +1,3 @@
+Test ID,Name,Status,Predicted Cat,Expected Cat,Predicted Interest,Expected Interest,Website Intelligence,Lead Score
+B2B_VAGUE_BIO,High Intent B2B - Vague Bio / Strong Web,FAIL,B2C,B2B,High,High,Unverified,8.6
+B2C_INFLUENCER,Pure B2C - Creator / Influencer,FAIL,Creator/Individual,Creator/Individual,High,Medium,Unverified,8.1

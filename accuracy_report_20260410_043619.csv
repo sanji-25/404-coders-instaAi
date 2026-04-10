@@ -1,0 +1,4 @@
+Test ID,Name,Status,Predicted Cat,Expected Cat,Predicted Interest,Expected Interest,Website Intelligence,Lead Score
+B2B_VAGUE_BIO,High Intent B2B - Vague Bio / Strong Web,PASS,B2B,B2B,High,High,Verified B2B,8.5
+B2C_INFLUENCER,Pure B2C - Creator / Influencer,PASS,Creator/Individual,Creator/Individual,Medium,Medium,Verified B2C,8.5
+LOW_INTENT_FAN,Low Intent - Fan Page (Should Bypass LLM),FAIL,B2C,B2C,Low,Medium,Unverified,6.5

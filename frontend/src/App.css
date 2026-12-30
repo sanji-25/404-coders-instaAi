@@ -1,0 +1,291 @@
+/* Control Room Grid System */
+.control-room-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 0;
+  border: 1px solid #E5E7EB;
+}
+
+.control-room-cell {
+  border-right: 1px solid rgba(229, 231, 235, 0.4);
+  border-bottom: 1px solid rgba(229, 231, 235, 0.4);
+  padding: 1.5rem;
+}
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+/* Terminal Scanlines Effect */
+.terminal-scanlines {
+  position: relative;
+  overflow: hidden;
+}
+
+.terminal-scanlines::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(34, 197, 94, 0.03) 0px,
+    rgba(34, 197, 94, 0.03) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Custom Scrollbar for Terminal */
+.terminal-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.terminal-scroll::-webkit-scrollbar-track {
+  background: #0A0C10;
+}
+
+.terminal-scroll::-webkit-scrollbar-thumb {
+  background: #22C55E;
+  border-radius: 0;
+}
+
+.terminal-scroll::-webkit-scrollbar-thumb:hover {
+  background: #16a34a;
+}
+
+/* Swiss Typography System */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap');
+
+/* Cabinet Grotesk fallback */
+@import url('https://fonts.googleapis.com/css2?family=Work+Sans:wght@700;800;900&display=swap');
+
+body {
+  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Work Sans', 'IBM Plex Sans', sans-serif;
+  font-weight: 700;
+}
+
+code, pre {
+  font-family: 'IBM Plex Mono', 'Courier New', monospace;
+}
+
+/* Progress Bar Custom Styling */
+[role="progressbar"] {
+  background-color: #E5E7EB;
+}
+
+[role="progressbar"] > div {
+  background-color: #002FA7;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Button Smooth Transitions */
+button {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+button:not(:disabled):hover {
+  transform: translateY(-1px);
+}
+
+button:not(:disabled):active {
+  transform: translateY(0);
+}
+
+/* Input Focus States with Smooth Transitions */
+input, textarea {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+input:focus,
+textarea:focus {
+  border-color: #002FA7;
+  box-shadow: 0 0 0 3px rgba(0, 47, 167, 0.1);
+}
+
+/* Focus Rings */
+*:focus-visible {
+  outline: 2px solid #002FA7;
+  outline-offset: 2px;
+}
+
+/* Badge Styles */
+.badge-b2b {
+  background-color: #002FA7;
+  color: #FFFFFF;
+}
+
+.badge-b2c {
+  background-color: #FFD600;
+  color: #0A0C10;
+}
+
+.badge-high {
+  background-color: #00A651;
+  color: #FFFFFF;
+}
+
+.badge-medium {
+  background-color: #FFD600;
+  color: #0A0C10;
+}
+
+/* Grid Border Collapse Effect */
+.border-collapse-grid {
+  border-collapse: collapse;
+}
+
+.border-collapse-grid > * {
+  border: 1px solid #E5E7EB;
+  margin: -1px;
+}
+
+/* Smooth Card Hover Effects */
+.card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-hover:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Fade In Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+/* Stagger Children Animation */
+.stagger-children > * {
+  opacity: 0;
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+.stagger-children > *:nth-child(1) { animation-delay: 0.1s; }
+.stagger-children > *:nth-child(2) { animation-delay: 0.2s; }
+.stagger-children > *:nth-child(3) { animation-delay: 0.3s; }
+.stagger-children > *:nth-child(4) { animation-delay: 0.4s; }
+.stagger-children > *:nth-child(5) { animation-delay: 0.5s; }
+
+/* Smooth Shadow Transitions */
+.shadow-smooth {
+  transition: box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Backdrop Blur Support */
+.backdrop-blur-support {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Hide Emergent Badge */
+#emergent-badge,
+a[href*="emergent.sh"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+/* Responsive layout and interaction states */
+
+#root .min-h-screen:has([data-testid="analyze-button"]) {
+  --studio-blue: #174ecc;
+  background: radial-gradient(ellipse 66% 500px at 50% 0%, #4578ed14, transparent),hsl(var(--background));
+}
+.dark #root .min-h-screen:has([data-testid="analyze-button"]) { --studio-blue:#84acff; }
+#root header:has([data-testid="batch-nav-button"]) > div { padding-block:16px; }
+#root header:has([data-testid="batch-nav-button"]) button { border-radius:10px; min-height:40px; white-space:nowrap; }
+#root [data-testid="batch-nav-button"], #root [data-testid="scheduled-nav-button"] { color:var(--studio-blue); }
+#root .min-h-screen:has([data-testid="analyze-button"]) .max-w-3xl h2 {
+  font-size:clamp(2.25rem,4.6vw,4rem);
+  line-height:1.06;
+  letter-spacing:-.048em;
+}
+#root .min-h-screen:has([data-testid="analyze-button"]) h2 span.bg-clip-text { background:none; color:var(--studio-blue); padding-bottom:.07em; }
+#root .bg-card:has([data-testid$="-url-input"]) {
+  border-radius:20px;
+  min-width:0;
+  background: hsl(var(--card) / .94);
+  box-shadow:0 12px 40px #1027560c,inset 0 1px #ffffff12;
+}
+#root .bg-card:has([data-testid$="-url-input"]):focus-within { border-color:var(--studio-blue); }
+#root :is(input,textarea)[data-testid^="profile"] { border-radius:10px; line-height:1.55; min-height:44px; }
+#root [data-testid="analyze-button"] {
+  min-height:52px; height:auto; border-radius:14px;
+  box-shadow:0 6px 22px #2452cc24; white-space:normal;
+}
+#root .border:has(> [data-testid="comparison-mode-toggle"]) { border-radius:14px; flex-wrap:wrap; row-gap:8px; }
+@media(max-width:1050px) {
+  #root header:has([data-testid="batch-nav-button"]) { position:relative; }
+  #root header:has([data-testid="batch-nav-button"]) > div > div,
+  #root header .space-x-4:has([data-testid="batch-nav-button"]) { flex-wrap:wrap; gap:12px; }
+  #root header .space-x-4:has([data-testid="batch-nav-button"]) > * { margin-left:0; min-width:0; }
+}
+@media(max-width:680px) {
+  #root header .space-x-4:has([data-testid="batch-nav-button"]) {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; width:100%;
+  }
+  #root header .space-x-4:has([data-testid="batch-nav-button"]) > a button { width:100%; padding:8px; justify-content:center; min-height:44px; font-size:.875rem; }
+  #root header .space-x-4:has([data-testid="batch-nav-button"]) > div { grid-column:1/-1; border:0; padding:0; flex-wrap:wrap; overflow-wrap:anywhere; }
+  #root .bg-card:has([data-testid$="-url-input"]) { padding:16px; }
+  #root .py-16:has([data-testid="analyze-button"]) { padding-block:32px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes surface-entry {
+    from { opacity: 0; translate: 0 6px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+  .bg-card:has([data-testid$="-url-input"]) { animation: surface-entry 320ms cubic-bezier(.22,.75,.25,1) backwards; }
+  .bg-card:has([data-testid$="-url-input"]):nth-child(2) { animation-delay: 55ms; }
+  .bg-card:has([data-testid$="-url-input"]):nth-child(3) { animation-delay: 110ms; }
+  .bg-card:has([data-testid$="-url-input"]):nth-child(4) { animation-delay: 165ms; }
+  [data-testid="analyze-button"]:active:not(:disabled) { scale: .98; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #root, #root *, #root *::before, #root *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+#root :is(a, button, input, textarea, select, [tabindex="0"]):focus-visible {
+  outline: 2px solid #628df8;
+  outline-offset: 3px;
+}
+#root :is(h1,h2,h3) { text-wrap: balance; }
+#root :is(code, time, .tabular-nums) { font-variant-numeric: tabular-nums slashed-zero; }
+@media (pointer: coarse) {
+  #root :is(input:not([type]), input[type="text"], input[type="search"], input[type="email"], input[type="password"], textarea, select) {
+    font-size: max(16px, 1rem);
+  }
+}

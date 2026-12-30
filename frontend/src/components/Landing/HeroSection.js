@@ -263,7 +263,7 @@ const HeroSection = ({
         >
           <Button
             onClick={handleAnalyze}
-            disabled={!profile1Url || (comparisonMode && !profile2Url)}
+            disabled={!profile1Url.trim() || (comparisonMode && !profile2Url.trim())}
             className="w-full md:w-auto px-12 py-8 text-lg font-bold bg-[#002FA7] hover:bg-[#001F75] text-white rounded-sm group transition-all duration-300"
             data-testid="analyze-button"
           >

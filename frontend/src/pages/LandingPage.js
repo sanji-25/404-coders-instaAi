@@ -24,17 +24,17 @@ const LandingPage = () => {
   const [profile2Captions, setProfile2Captions] = useState('');
 
   const handleAnalyze = () => {
-    if (!profile1Url) return;
+    if (!profile1Url.trim() || (comparisonMode && !profile2Url.trim())) return;
 
     const profile1Data = {
-      url: profile1Url,
+      url: profile1Url.trim(),
       bio: profile1Bio,
       captions: profile1Captions
     };
 
-    if (comparisonMode && profile2Url) {
+    if (comparisonMode) {
       const profile2Data = {
-        url: profile2Url,
+        url: profile2Url.trim(),
         bio: profile2Bio,
         captions: profile2Captions
       };
